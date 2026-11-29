@@ -1,0 +1,52 @@
+# ptfs-navdata
+
+Navigation data for ATC 24 (PTFS): waypoints, VORs, airport positions, runways and ATC frequencies.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `src/Fixes.ts` | `fixes`: waypoints, VOR/DMEs and VORTACs. `airportPositions`: airport positions |
+| `src/AirportData.ts` | `airportData`: name, IATA, runways, TWR/GND/CTR frequencies and top-down airports |
+| `src/types/Airport.ts` | `Airport` type |
+
+## Coordinates
+
+All `x` / `y` values are in studs, in the same space as `position` from the [24data API](https://24data.ptfs.app) `/acft-data` route, so fixes, airports and live aircraft can be drawn on the same map with no conversion.
+
+- `-x` is west, `-y` is north. On a canvas or SVG (y grows downward) north is already up: `screen = pos * scale + offset`.
+- 3307.14286 studs = 1 NM.
+
+## Stations
+
+Each area control centre (CTR) frequency is listed on the main airport of its area, and `topDowns` lists the other airports that area covers.
+
+| CTR | Airports |
+|---|---|
+| IRCC | IRFD, IMLR, IGAR, IBLT, ITRC |
+| ICCC | ILAR, IPAP, IIAB, IHEN, IBAR |
+| IZCC | IZOL, IJAF, ISCM |
+| IOCC | ITKO, IDCS, IBRD |
+| IPCC | IPPH, ILKL |
+| IBCC | IBTH, ISKP |
+| IGCC | IKFL, ITEY |
+| ISCC | ISAU |
+
+## Known gaps
+
+- IBAR has no position in `airportPositions`.
+- Fix types for some 3-letter navaids are assumed `vordme` and may be VORTACs.
+
+## Contributing
+
+PRs welcome. When changing positions or frequencies, say where the value came from (chart, in-game, 24data).
+
+## License
+
+[CC BY-NC 4.0](LICENSE). Use it in any project, open or closed source, as long as you give credit and do not make money from it. No selling it, no paid apps, no paywalled features built on it.
+
+Credit somewhere users can see it (an about page, credits screen or footer), for example:
+
+> Navigation data from [ptfs-navdata](https://github.com/awdev1/ptfs-navdata), licensed under CC BY-NC 4.0.
+
+For commercial use, ask first.
