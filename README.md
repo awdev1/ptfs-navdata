@@ -6,7 +6,7 @@ Navigation data for ATC 24 (PTFS): waypoints, VORs, airport positions, runways a
 
 | File | Contents |
 |---|---|
-| `src/Fixes.ts` | `fixes`: waypoints, VOR/DMEs and VORTACs. `airportPositions`: airport positions |
+| `src/Fixes.ts` | `fixes`: waypoints, VOR/DMEs, VORTACs and TACANs. `airportPositions`: airport positions |
 | `src/AirportData.ts` | `airportData`: name, IATA, runways, TWR/GND/CTR frequencies and top-down airports |
 | `src/types/Airport.ts` | `Airport` type |
 
@@ -16,6 +16,12 @@ All `x` / `y` values are in studs, in the same space as `position` from the [24d
 
 - `-x` is west, `-y` is north. On a canvas or SVG (y grows downward) north is already up: `screen = pos * scale + offset`.
 - 3307.14286 studs = 1 NM.
+
+## Fixes
+
+`enroute: true` marks fixes shown on the current [enroute chart](https://drive.google.com/file/d/1mlh_JV_3X2vHl8y1gKXN3oNc7gX5IBRM/view). Fixes without it are terminal or procedure fixes, or navaids no longer on the chart.
+
+Navaid `type` follows the enroute chart symbols: `vordme`, `vortac` or `tacan`.
 
 ## Stations
 
@@ -35,7 +41,8 @@ Each area control centre (CTR) frequency is listed on the main airport of its ar
 ## Known gaps
 
 - IBAR has no position in `airportPositions`.
-- Fix types for some 3-letter navaids are assumed `vordme` and may be VORTACs.
+- Navaids not on the enroute chart (BAR, BTM, CAN, CLR, COC, DEL, DET, DIZ, GOL, HAW, HUT, KIN, KRT, RES, ROM, TRE, VOX) have unverified types and may be decommissioned.
+- On the enroute chart but missing here: ACIDS, BRAIN, CROIS, DEATH, DELET, ROBUX and the MCD VORTAC.
 
 ## Contributing
 
