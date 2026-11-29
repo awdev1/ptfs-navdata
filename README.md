@@ -42,9 +42,7 @@ Each area control centre (CTR) frequency is listed on the main airport of its ar
 
 - IBAR has no position in `airportPositions`.
 - Navaids not on the enroute chart (BAR, BTM, CAN, CLR, COC, DEL, DET, DIZ, GOL, HAW, HUT, KIN, KRT, RES, ROM, TRE, VOX) have unverified types and may be decommissioned.
-- ACIDS, BRAIN, CROIS, DEATH, DELET, ROBUX and the MCD VORTAC are converted from 24scope's fix data (fit against 132 shared fixes, median error 63 units). Verify in-game when possible.
-- GVK, MASEV and FORCE use 24scope's positions, which match the enroute chart. The previous values (shared with AeroNav) were 900 to 2500 units off.
-- PFO and HOT differ between 24scope and this dataset, and the enroute chart is too crowded there to tell which is right.
+- All 130 enroute waypoints and 17 navaids were checked against the official ATC24 enroute chart PDF (median error 25 units). ACIDS, BRAIN, CROIS, DEATH, DELET, ROBUX and MCD were added from 24scope's fix data, and ALTRS, FORCE, GVK, MASEV, DIR, GRY, HOT, MLR and PFO were corrected to the chart.
 
 ## Contributing
 
